@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodAI - Clasificador de Comida con IA Real</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.11.0/dist/tf.min.js"></script>
+    <!-- MobileNet Pre-trained Model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🍕</span>
+                <span class="logo-text">FoodAI</span>
+                <span class="badge-ai">REAL AI</span>
+            </div>
+            <nav>
+                <a href="#clasificador">Clasificador</a>
+                <a href="#about">Acerca</a>
+                <a href="#tech">Tecnología</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Clasificador Inteligente de Comida</h1>
+                <p class="hero-subtitle">Identifica automáticamente tus platos usando Inteligencia Artificial real con TensorFlow.js</p>
+                <div class="hero-buttons">
+                    <a href="#clasificador" class="btn-primary">Probar Ahora</a>
+                    <a href="#tech" class="btn-secondary">Ver Tecnología</a>
+                </div>
+            </div>
+            
+            <!-- Floating cards -->
+            <div class="floating-cards">
+                <div class="floating-card" style="top: 10%; left: 10%;">
+                    <span class="card-emoji">🍕</span>
+                    <span class="card-label">Pizza</span>
+                </div>
+                <div class="floating-card" style="top: 60%; left: 5%;">
+                    <span class="card-emoji">🍔</span>
+                    <span class="card-label">Hamburguesa</span>
+                </div>
+                <div class="floating-card" style="top: 20%; right: 15%;">
+                    <span class="card-emoji">🍣</span>
+                    <span class="card-label">Sushi</span>
+                </div>
+                <div class="floating-card" style="top: 70%; right: 10%;">
+                    <span class="card-emoji">🍦</span>
+                    <span class="card-label">Helado</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clasificador Section -->
+    <section id="clasificador" class="classifier-section">
+        <div class="container">
+            <h2>Clasificador de Comida</h2>
+            <p class="section-subtitle">Sube una foto y deja que la IA identifique el plato</p>
+            
+            <div class="classifier-container">
+                <!-- Upload Area -->
+                <div id="uploadArea" class="upload-area">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text">
+                        <h3>Cargando modelo AI...</h3>
+                        <p>Arrastra una imagen aquí o haz click para seleccionar</p>
+                        <span class="upload-hint">Formatos: JPG, PNG (max 5MB)</span>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+
+                <!-- Image Preview -->
+                <div id="imagePreview" class="image-preview" style="display: none;">
+                    <img id="previewImg" alt="Preview">
+                    <button id="removeBtn" class="remove-btn">✕ Eliminar</button>
+                    <button id="classifyBtn" class="classify-btn">🔍 Clasificar con IA</button>
+                </div>
+
+                <!-- Loading -->
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analizando imagen con TensorFlow.js...</p>
+                </div>
+
+                <!-- Results -->
+                <div id="resultsSection" class="results-section" style="display: none;">
+                    <div class="result-card">
+                        <div class="result-header">
+                            <span class="result-emoji" id="predictionEmoji">🍕</span>
+                            <div>
+                                <h3 id="predictionText">Pizza</h3>
+                                <p class="confidence-text" id="confidenceText">95% de confianza</p>
+                            </div>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="alternatives">
+                        <h4>Otras posibilidades:</h4>
+                        <div id="alternativesList"></div>
+                    </div>
+
+                    <div class="result-footer">
+                        <p class="ai-note">✨ Clasificado con MobileNet (TensorFlow.js)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>Acerca del Proyecto</h2>
+            <p class="section-subtitle">Proyecto académico usando Deep Learning real</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">Real AI</div>
+                    <div class="stat-label">TensorFlow.js</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Clases detectables</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">MobileNet</div>
+                    <div class="stat-label">Modelo pre-entrenado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">&lt;1s</div>
+                    <div class="stat-label">Tiempo de predicción</div>
+                </div>
+            </div>
+
+            <div class="project-info">
+                <p><strong>Estudiante:</strong> Joel López Leis</p>
+                <p><strong>Institución:</strong> MSMK - Pearson HND</p>
+                <p><strong>Curso:</strong> Unit 25 - Applied Machine Learning</p>
+                <p><strong>Tecnología:</strong> TensorFlow.js + MobileNet (Google)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Section -->
+    <section id="tech" class="tech-section">
+        <div class="container">
+            <h2>Tecnología Utilizada</h2>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">🧠</div>
+                    <h3>TensorFlow.js</h3>
+                    <p>Biblioteca de Machine Learning para JavaScript. Permite ejecutar modelos de IA directamente en el navegador.</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">📱</div>
+                    <h3>MobileNet</h3>
+                    <p>Red neuronal convolucional pre-entrenada por Google en ImageNet. Optimizada para dispositivos móviles.</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">🔄</div>
+                    <h3>Transfer Learning</h3>
+                    <p>Aprovecha conocimiento de ImageNet (14M imágenes) para identificar comida sin entrenar desde cero.</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">⚡</div>
+                    <h3>Inferencia en Cliente</h3>
+                    <p>Predicciones en tiempo real sin servidor backend. Todo el procesamiento ocurre en tu navegador.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Proyecto académico - Unit 25: Applied Machine Learning</p>
+            <p>Joel López Leis | MSMK - Pearson HND | Enero 2026</p>
+            <p class="tech-note">Powered by TensorFlow.js + MobileNet</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
